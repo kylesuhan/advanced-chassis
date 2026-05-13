@@ -148,3 +148,32 @@ export interface TaxFilingDeadline {
   status: 'upcoming' | 'due_soon' | 'filed' | 'overdue'
   notes: string
 }
+
+// ── Marketing ──────────────────────────────────────────────────────────────
+
+export type EmailCategory = 'appointment' | 'invoice' | 'reminder' | 'promotion' | 'welcome' | 'followup'
+
+export interface EmailTemplate {
+  id: string
+  name: string
+  category: EmailCategory
+  subject: string
+  previewText: string
+  body: string
+  lastEdited: string
+  usageCount: number
+}
+
+export type SocialPlatform = 'facebook' | 'instagram' | 'google'
+export type PostStatus = 'draft' | 'scheduled' | 'published'
+
+export interface SocialPost {
+  id: string
+  platform: SocialPlatform
+  content: string
+  hashtags: string[]
+  scheduledFor: string | null
+  publishedAt: string | null
+  status: PostStatus
+  engagement: { likes: number; comments: number; shares: number } | null
+}

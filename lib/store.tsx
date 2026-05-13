@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, ReactNode } from 'react'
-import { Receipt, DraftExpense, Vendor, ExpenseCategory, BankTransaction, Employee, PayRun, TaxPayment, TaxFilingDeadline } from './types'
+import { Receipt, DraftExpense, Vendor, ExpenseCategory, BankTransaction, Employee, PayRun, TaxPayment, TaxFilingDeadline, EmailTemplate, SocialPost, PostStatus } from './types'
 import {
   receipts as initialReceipts,
   vendors,
@@ -12,6 +12,8 @@ import {
   payRuns as initialPayRuns,
   taxPayments as initialTaxPayments,
   taxFilingDeadlines,
+  emailTemplates,
+  socialPosts as initialSocialPosts,
 } from './mockData'
 
 interface StoreContextType {
@@ -24,11 +26,15 @@ interface StoreContextType {
   payRuns: PayRun[]
   taxPayments: TaxPayment[]
   taxFilingDeadlines: TaxFilingDeadline[]
+  emailTemplates: EmailTemplate[]
+  socialPosts: SocialPost[]
   updateReceipt: (id: string, updates: Partial<Receipt>) => void
   updateDraftExpense: (id: string, updates: Partial<DraftExpense>) => void
   addReceipt: (receipt: Receipt) => void
   updatePayRun: (id: string, updates: Partial<PayRun>) => void
   markTaxPaid: (id: string) => void
+  updateSocialPost: (id: string, updates: Partial<SocialPost>) => void
+  addSocialPost: (post: SocialPost) => void
 }
 
 const StoreContext = createContext<StoreContextType | null>(null)
@@ -38,6 +44,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [draftExpenses, setDraftExpenses] = useState<DraftExpense[]>(initialDraftExpenses)
   const [payRuns, setPayRuns] = useState<PayRun[]>(initialPayRuns)
   const [taxPayments, setTaxPayments] = useState<TaxPayment[]>(initialTaxPayments)
+  const [socialPosts, setSocialPosts] = useState<SocialPost[]>(initialSocialPosts)
 
   function updateReceipt(id: string, updates: Partial<Receipt>) {
     setReceipts(prev => prev.map(r => (r.id === id ? { ...r, ...updates } : r)))
@@ -61,6 +68,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     )
   }
 
+  function updateSocialPost(id: string, updates: Partial<SocialPost>) {
+    setSocialPosts(prev => prev.map(p => (p.id === id ? { ...p, ...updates } : p)))
+  }
+
+  function addSocialPost(post: SocialPost) {
+    setSocialPosts(prev => [post, ...prev])
+  }
+
   return (
     <StoreContext.Provider
       value={{
@@ -73,11 +88,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         payRuns,
         taxPayments,
         taxFilingDeadlines,
+        emailTemplates,
+        socialPosts,
         updateReceipt,
         updateDraftExpense,
         addReceipt,
         updatePayRun,
         markTaxPaid,
+        updateSocialPost,
+        addSocialPost,
       }}
     >
       {children}

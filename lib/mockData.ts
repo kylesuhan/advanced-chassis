@@ -1,4 +1,4 @@
-import { Vendor, ExpenseCategory, BankTransaction, Receipt, DraftExpense, Employee, PayRun, TaxPayment, TaxFilingDeadline } from './types'
+import { Vendor, ExpenseCategory, BankTransaction, Receipt, DraftExpense, Employee, PayRun, TaxPayment, TaxFilingDeadline, EmailTemplate, SocialPost } from './types'
 
 export const vendors: Vendor[] = [
   { id: 'VEN-001', name: 'Shell Gas Station', defaultCategory: 'Fuel & Gas' },
@@ -437,4 +437,303 @@ export const taxFilingDeadlines: TaxFilingDeadline[] = [
   { id: 'FIL-007', label: 'FUTA Deposit Q1', form: '940', dueDate: '2026-04-30', status: 'overdue', notes: 'Q1 FUTA deposit missed.' },
   { id: 'FIL-008', label: 'Texas Sales Tax (March)', form: 'TX-01-114', dueDate: '2026-04-20', status: 'filed', notes: 'Filed and paid Apr 18.' },
   { id: 'FIL-009', label: 'Q1 SUTA Report', form: 'TWC C-3', dueDate: '2026-04-30', status: 'filed', notes: 'Filed and paid Apr 29.' },
+]
+
+// ── Email Templates ────────────────────────────────────────────────────────
+
+export const emailTemplates: EmailTemplate[] = [
+  {
+    id: 'EML-001',
+    name: 'Appointment Confirmation',
+    category: 'appointment',
+    subject: 'Your Appointment is Confirmed – Advanced Chassis',
+    previewText: "We're looking forward to seeing you and your vehicle.",
+    lastEdited: '2026-05-01',
+    usageCount: 84,
+    body: `Hi {{first_name}},
+
+Your appointment at Advanced Chassis is confirmed. Here are your details:
+
+  Date & Time:  {{appointment_date}} at {{appointment_time}}
+  Service:      {{service_type}}
+  Vehicle:      {{year}} {{make}} {{model}}
+  Location:     1204 Industrial Blvd, San Antonio, TX 78201
+
+What to expect:
+- Drop off your vehicle at the front desk and our team will check you in.
+- We'll send a text update when your vehicle is ready.
+- Estimated completion: {{estimated_duration}}
+
+Need to reschedule? Reply to this email or call us at (210) 555-0182.
+
+See you soon,
+The Advanced Chassis Team`,
+  },
+  {
+    id: 'EML-002',
+    name: 'Service Reminder – Oil Change',
+    category: 'reminder',
+    subject: 'Your {{year}} {{make}} is Due for an Oil Change',
+    previewText: "It's been a while — let's keep your engine running clean.",
+    lastEdited: '2026-04-20',
+    usageCount: 142,
+    body: `Hi {{first_name}},
+
+Your {{year}} {{make}} {{model}} is coming up on its next recommended oil change.
+
+  Last service:    {{last_service_date}}
+  Mileage then:    {{last_mileage}} miles
+  Recommended by:  {{recommended_mileage}} miles or {{recommended_date}}
+
+Regular oil changes protect your engine and help prevent costly repairs down the road. We'll have you in and out in under an hour.
+
+Book your appointment online at advancedchassis.com/book or call us at (210) 555-0182.
+
+As a returning customer, mention this email for $5 off your next oil change.
+
+Thanks for trusting Advanced Chassis,
+The Service Team`,
+  },
+  {
+    id: 'EML-003',
+    name: 'Invoice & Service Summary',
+    category: 'invoice',
+    subject: 'Your Service Invoice from Advanced Chassis – {{invoice_number}}',
+    previewText: 'Thank you for your visit. Your invoice is ready to view.',
+    lastEdited: '2026-05-08',
+    usageCount: 211,
+    body: `Hi {{first_name}},
+
+Thank you for bringing your vehicle in. Here's a summary of today's service.
+
+  Invoice #:    {{invoice_number}}
+  Date:         {{service_date}}
+  Vehicle:      {{year}} {{make}} {{model}} (VIN: {{vin_last4}})
+  Technician:   {{technician_name}}
+
+──────────────────────────────────────
+SERVICES PERFORMED
+──────────────────────────────────────
+{{line_items}}
+
+  Subtotal:     \${{subtotal}}
+  Tax (8.25%):  \${{tax}}
+  Total Paid:   \${{total}}
+  Payment:      {{payment_method}}
+──────────────────────────────────────
+
+Your vehicle is good to go. We recommend your next service around {{next_service_date}}.
+
+Questions? Reply to this email or call (210) 555-0182.
+
+Advanced Chassis
+advancedchassis.com`,
+  },
+  {
+    id: 'EML-004',
+    name: 'Post-Service Follow-Up',
+    category: 'followup',
+    subject: 'How was your recent visit to Advanced Chassis?',
+    previewText: "We'd love to hear how we did. It only takes a minute.",
+    lastEdited: '2026-04-15',
+    usageCount: 97,
+    body: `Hi {{first_name}},
+
+We hope your {{year}} {{make}} is running great after your visit on {{service_date}}.
+
+We'd love to hear about your experience — it only takes 30 seconds.
+
+  Leave a Google Review → {{google_review_link}}
+
+Your feedback helps our team and helps other customers in San Antonio find reliable service.
+
+If anything wasn't right or you have a concern, please reply directly to this email and we'll make it right.
+
+Thank you for choosing Advanced Chassis.
+
+— The AC Team`,
+  },
+  {
+    id: 'EML-005',
+    name: 'New Customer Welcome',
+    category: 'welcome',
+    subject: 'Welcome to Advanced Chassis, {{first_name}}!',
+    previewText: "We're glad you found us. Here's everything you need to know.",
+    lastEdited: '2026-03-10',
+    usageCount: 38,
+    body: `Hi {{first_name}},
+
+Welcome to Advanced Chassis! We're glad to have you as a new customer.
+
+Here's what to expect from us:
+  ✓ Honest estimates before any work begins
+  ✓ Text updates while your vehicle is in the shop
+  ✓ Certified technicians on every job
+  ✓ Warranty on parts and labor
+
+YOUR FIRST VISIT PERK
+As a new customer, your first oil change is on us (up to $49.99 value).
+Just mention this email at check-in.
+
+To schedule your first appointment:
+  Online:  advancedchassis.com/book
+  Phone:   (210) 555-0182
+  Hours:   Mon–Fri 7:30am–6pm · Sat 8am–3pm
+
+We look forward to earning your trust,
+Advanced Chassis`,
+  },
+  {
+    id: 'EML-006',
+    name: 'Summer AC Special Promotion',
+    category: 'promotion',
+    subject: 'Summer Special: AC System Check for $29 — This Month Only',
+    previewText: "Don't get caught in the Texas heat with a broken AC.",
+    lastEdited: '2026-05-10',
+    usageCount: 56,
+    body: `Hi {{first_name}},
+
+Texas summers are no joke — and a failed AC system at 100°F is the last thing you need.
+
+THIS MONTH ONLY: Full AC System Inspection for just $29
+(Regular price $79)
+
+What's included:
+  ✓ Refrigerant level check
+  ✓ Compressor and belt inspection
+  ✓ Cabin air filter check
+  ✓ Vent temperature test
+  ✓ Written inspection report
+
+Offer valid through May 31, 2026. Appointments filling fast.
+
+Book now: advancedchassis.com/book
+Or call: (210) 555-0182
+
+Stay cool out there,
+Advanced Chassis
+
+*Discount applies to inspection only. Repairs quoted separately.`,
+  },
+  {
+    id: 'EML-007',
+    name: 'Overdue Service Reminder',
+    category: 'reminder',
+    subject: "Your {{make}} is Overdue for Service — Let's Get You Scheduled",
+    previewText: "We haven't seen you in a while. Your vehicle may need attention.",
+    lastEdited: '2026-04-28',
+    usageCount: 63,
+    body: `Hi {{first_name}},
+
+We noticed it's been a while since your {{year}} {{make}} {{model}} was last serviced with us.
+
+  Last visit:       {{last_visit_date}}
+  Services due:     {{overdue_services}}
+
+Staying on top of routine maintenance helps avoid bigger — and more expensive — problems later.
+
+We'd love to get you back in. Use the link below to pick a time that works for you.
+
+Schedule now: advancedchassis.com/book
+
+As a valued customer, we'll apply a 10% loyalty discount to your next service. Just mention this email.
+
+Talk soon,
+The Advanced Chassis Team`,
+  },
+]
+
+// ── Social Media Posts ─────────────────────────────────────────────────────
+
+export const socialPosts: SocialPost[] = [
+  {
+    id: 'SOC-001',
+    platform: 'facebook',
+    content: "Summer is coming and your AC should be ready for it. This month only, we're offering a full AC system inspection for just $29 — regularly $79.\n\nDon't wait until you're stuck in 100° heat. Book online or give us a call. Link in bio.",
+    hashtags: ['AdvancedChassis', 'SanAntonioAuto', 'CarAC', 'SummerReady', 'AutoRepair'],
+    scheduledFor: null,
+    publishedAt: '2026-05-10',
+    status: 'published',
+    engagement: { likes: 47, comments: 9, shares: 14 },
+  },
+  {
+    id: 'SOC-002',
+    platform: 'instagram',
+    content: "Before & after says it all.\n\nThis F-150 came in with worn brake pads and a grinding noise. New pads, new rotors, road test done. Back on the road same day.\n\nIf your brakes are making noise, don't wait. Tag a friend who needs to hear this.",
+    hashtags: ['BrakeJob', 'AdvancedChassis', 'AutoRepairSA', 'F150', 'SanAntonio', 'MechanicLife'],
+    scheduledFor: null,
+    publishedAt: '2026-05-08',
+    status: 'published',
+    engagement: { likes: 112, comments: 17, shares: 6 },
+  },
+  {
+    id: 'SOC-003',
+    platform: 'google',
+    content: 'Advanced Chassis is now offering same-day appointments for oil changes, brake inspections, and tire rotations. Walk-ins welcome Monday through Friday 7:30am–6pm. Call (210) 555-0182 or book online at advancedchassis.com.',
+    hashtags: [],
+    scheduledFor: null,
+    publishedAt: '2026-05-05',
+    status: 'published',
+    engagement: { likes: 8, comments: 2, shares: 0 },
+  },
+  {
+    id: 'SOC-004',
+    platform: 'facebook',
+    content: "Quick tip from the shop:\n\nIf your check engine light comes on, don't panic — but don't ignore it either. A loose gas cap is the #1 cause of check engine lights. Tighten it and see if it clears in a day or two.\n\nIf it doesn't clear, bring it in. We offer free diagnostic scans for returning customers.",
+    hashtags: ['CarTips', 'CheckEngineLight', 'AdvancedChassis', 'SanAntonioAuto', 'AutoAdvice'],
+    scheduledFor: null,
+    publishedAt: '2026-05-03',
+    status: 'published',
+    engagement: { likes: 89, comments: 23, shares: 41 },
+  },
+  {
+    id: 'SOC-005',
+    platform: 'instagram',
+    content: "The shop on a Tuesday morning.\n\nFive bays, five jobs in progress. Our team has been together for years and it shows in the work. We're proud to serve San Antonio one vehicle at a time.\n\nNeed service? Link in bio to book.",
+    hashtags: ['ShopLife', 'MechanicLife', 'AdvancedChassis', 'SanAntonio', 'AutoShop', 'TeamWork'],
+    scheduledFor: '2026-05-15',
+    publishedAt: null,
+    status: 'scheduled',
+    engagement: null,
+  },
+  {
+    id: 'SOC-006',
+    platform: 'facebook',
+    content: "Thank you to everyone who left us a review this month!\n\nYour kind words mean the world to our team. We work hard to earn your trust every single visit.\n\nIf you've visited recently and haven't left a review yet — we'd really appreciate it. Link in comments.",
+    hashtags: ['CustomerLove', 'SanAntonioAuto', 'AdvancedChassis', 'GoogleReviews', 'Grateful'],
+    scheduledFor: '2026-05-17',
+    publishedAt: null,
+    status: 'scheduled',
+    engagement: null,
+  },
+  {
+    id: 'SOC-007',
+    platform: 'google',
+    content: 'Summer Special: AC inspection for $29 this May. Includes refrigerant check, compressor inspection, cabin filter check, and vent temperature test. Book at advancedchassis.com or call (210) 555-0182. Offer ends May 31.',
+    hashtags: [],
+    scheduledFor: '2026-05-18',
+    publishedAt: null,
+    status: 'scheduled',
+    engagement: null,
+  },
+  {
+    id: 'SOC-008',
+    platform: 'instagram',
+    content: "Tire rotation every 5,000–7,500 miles.\n\nMost people skip it. Don't be most people.\n\nEven tire wear = longer tire life = less money spent. We'll get it done in 30 minutes while you wait.",
+    hashtags: ['TireRotation', 'CarMaintenance', 'SaveMoney', 'AdvancedChassis', 'AutoTips', 'SanAntonio'],
+    scheduledFor: null,
+    publishedAt: null,
+    status: 'draft',
+    engagement: null,
+  },
+  {
+    id: 'SOC-009',
+    platform: 'facebook',
+    content: "Father's Day is June 15th.\n\nKnow a dad who loves his truck but never treats himself? Give the gift of a full service package — oil change, tire rotation, multi-point inspection, and a wash.\n\nGift cards available at the shop or online.",
+    hashtags: ['FathersDay', 'GiftIdeas', 'AdvancedChassis', 'SanAntonio', 'CarCare'],
+    scheduledFor: null,
+    publishedAt: null,
+    status: 'draft',
+    engagement: null,
+  },
 ]
