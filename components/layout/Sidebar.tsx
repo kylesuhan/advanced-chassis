@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useState } from 'react'
 
 const nav = [
   {
@@ -69,54 +70,111 @@ const nav = [
   },
 ]
 
-export default function Sidebar() {
+function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
+  return (
+    <>
+      {nav.map(item => {
+        const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onNavigate}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              isActive
+                ? 'bg-blue-600 text-white'
+                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
+          >
+            {item.icon}
+            {item.label}
+          </Link>
+        )
+      })}
+    </>
+  )
+}
+
+function BrandBlock() {
+  return (
+    <div className="flex items-center gap-2">
+      <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-sm flex-shrink-0">AC</div>
+      <div>
+        <p className="text-white font-semibold text-sm leading-tight">Advanced Chassis</p>
+        <p className="text-slate-400 text-xs">Admin Workflow</p>
+      </div>
+    </div>
+  )
+}
+
+export default function Sidebar() {
+  const [open, setOpen] = useState(false)
 
   return (
-    <aside className="w-64 bg-slate-900 flex flex-col flex-shrink-0">
-      <div className="px-6 py-5 border-b border-slate-700">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">AC</div>
-          <div>
-            <p className="text-white font-semibold text-sm leading-tight">Advanced Chassis</p>
-            <p className="text-slate-400 text-xs">Admin Workflow</p>
+    <>
+      {/* ── Desktop sidebar ── */}
+      <aside className="hidden md:flex w-64 bg-slate-900 flex-col flex-shrink-0">
+        <div className="px-6 py-5 border-b border-slate-700">
+          <BrandBlock />
+        </div>
+        <nav className="flex-1 px-3 py-4 space-y-1">
+          <NavLinks />
+        </nav>
+        <div className="px-4 py-4 border-t border-slate-700">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 bg-slate-600 rounded-full flex items-center justify-center text-slate-300 text-xs font-semibold">A</div>
+            <div>
+              <p className="text-slate-300 text-xs font-medium">Admin</p>
+              <p className="text-slate-500 text-xs">advanced-chassis.com</p>
+            </div>
+          </div>
+          <div className="mt-3 px-2 py-1.5 bg-blue-900/40 rounded-md border border-blue-800/50">
+            <p className="text-blue-300 text-xs font-medium">Prototype Demo</p>
+            <p className="text-blue-400/70 text-xs">Mock data only</p>
           </div>
         </div>
+      </aside>
+
+      {/* ── Mobile top bar ── */}
+      <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-slate-900 border-b border-slate-700 flex items-center justify-between px-4 py-3">
+        <BrandBlock />
+        <button
+          onClick={() => setOpen(true)}
+          className="text-slate-300 hover:text-white p-1"
+          aria-label="Open menu"
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
 
-      <nav className="flex-1 px-3 py-4 space-y-1">
-        {nav.map(item => {
-          const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-              }`}
-            >
-              {item.icon}
-              {item.label}
-            </Link>
-          )
-        })}
-      </nav>
-
-      <div className="px-4 py-4 border-t border-slate-700">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-slate-600 rounded-full flex items-center justify-center text-slate-300 text-xs font-semibold">A</div>
-          <div>
-            <p className="text-slate-300 text-xs font-medium">Admin</p>
-            <p className="text-slate-500 text-xs">advanced-chassis.com</p>
-          </div>
+      {/* ── Mobile drawer overlay ── */}
+      {open && (
+        <div className="md:hidden fixed inset-0 z-50 flex">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
+          <aside className="relative w-72 bg-slate-900 flex flex-col h-full">
+            <div className="px-6 py-5 border-b border-slate-700 flex items-center justify-between">
+              <BrandBlock />
+              <button onClick={() => setOpen(false)} className="text-slate-400 hover:text-white">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+              <NavLinks onNavigate={() => setOpen(false)} />
+            </nav>
+            <div className="px-4 py-4 border-t border-slate-700">
+              <div className="px-2 py-1.5 bg-blue-900/40 rounded-md border border-blue-800/50">
+                <p className="text-blue-300 text-xs font-medium">Prototype Demo</p>
+                <p className="text-blue-400/70 text-xs">Mock data only</p>
+              </div>
+            </div>
+          </aside>
         </div>
-        <div className="mt-3 px-2 py-1.5 bg-blue-900/40 rounded-md border border-blue-800/50">
-          <p className="text-blue-300 text-xs font-medium">Prototype Demo</p>
-          <p className="text-blue-400/70 text-xs">Mock data only</p>
-        </div>
-      </div>
-    </aside>
+      )}
+    </>
   )
 }
