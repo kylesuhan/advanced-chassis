@@ -7,12 +7,12 @@ import { EmailCategory, SocialPlatform, PostStatus, SocialPost } from '@/lib/typ
 // ── Config ─────────────────────────────────────────────────────────────────
 
 const categoryConfig: Record<EmailCategory, { label: string; color: string }> = {
-  appointment: { label: 'Appointment', color: 'bg-blue-100 text-blue-700' },
-  invoice:     { label: 'Invoice',     color: 'bg-purple-100 text-purple-700' },
-  reminder:    { label: 'Reminder',    color: 'bg-amber-100 text-amber-700' },
-  promotion:   { label: 'Promotion',  color: 'bg-rose-100 text-rose-700' },
-  welcome:     { label: 'Welcome',    color: 'bg-green-100 text-green-700' },
-  followup:    { label: 'Follow-up',  color: 'bg-slate-100 text-slate-700' },
+  order:        { label: 'Order',        color: 'bg-blue-100 text-blue-700' },
+  shipping:     { label: 'Shipping',     color: 'bg-cyan-100 text-cyan-700' },
+  promotion:    { label: 'Promotion',    color: 'bg-rose-100 text-rose-700' },
+  newsletter:   { label: 'Newsletter',   color: 'bg-purple-100 text-purple-700' },
+  community:    { label: 'Community',    color: 'bg-green-100 text-green-700' },
+  announcement: { label: 'Announcement', color: 'bg-amber-100 text-amber-700' },
 }
 
 const platformConfig: Record<SocialPlatform, { label: string; color: string; bg: string }> = {

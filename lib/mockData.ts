@@ -444,202 +444,238 @@ export const taxFilingDeadlines: TaxFilingDeadline[] = [
 export const emailTemplates: EmailTemplate[] = [
   {
     id: 'EML-001',
-    name: 'Appointment Confirmation',
-    category: 'appointment',
-    subject: 'Your Appointment is Confirmed – Advanced Chassis',
-    previewText: "We're looking forward to seeing you and your vehicle.",
-    lastEdited: '2026-05-01',
-    usageCount: 84,
-    body: `Hi {{first_name}},
-
-Your appointment at Advanced Chassis is confirmed. Here are your details:
-
-  Date & Time:  {{appointment_date}} at {{appointment_time}}
-  Service:      {{service_type}}
-  Vehicle:      {{year}} {{make}} {{model}}
-  Location:     1204 Industrial Blvd, San Antonio, TX 78201
-
-What to expect:
-- Drop off your vehicle at the front desk and our team will check you in.
-- We'll send a text update when your vehicle is ready.
-- Estimated completion: {{estimated_duration}}
-
-Need to reschedule? Reply to this email or call us at (210) 555-0182.
-
-See you soon,
-The Advanced Chassis Team`,
-  },
-  {
-    id: 'EML-002',
-    name: 'Service Reminder – Oil Change',
-    category: 'reminder',
-    subject: 'Your {{year}} {{make}} is Due for an Oil Change',
-    previewText: "It's been a while — let's keep your engine running clean.",
-    lastEdited: '2026-04-20',
-    usageCount: 142,
-    body: `Hi {{first_name}},
-
-Your {{year}} {{make}} {{model}} is coming up on its next recommended oil change.
-
-  Last service:    {{last_service_date}}
-  Mileage then:    {{last_mileage}} miles
-  Recommended by:  {{recommended_mileage}} miles or {{recommended_date}}
-
-Regular oil changes protect your engine and help prevent costly repairs down the road. We'll have you in and out in under an hour.
-
-Book your appointment online at advancedchassis.com/book or call us at (210) 555-0182.
-
-As a returning customer, mention this email for $5 off your next oil change.
-
-Thanks for trusting Advanced Chassis,
-The Service Team`,
-  },
-  {
-    id: 'EML-003',
-    name: 'Invoice & Service Summary',
-    category: 'invoice',
-    subject: 'Your Service Invoice from Advanced Chassis – {{invoice_number}}',
-    previewText: 'Thank you for your visit. Your invoice is ready to view.',
+    name: 'Order Confirmation',
+    category: 'order',
+    subject: 'Order #{{order_number}} Confirmed – Advanced Chassis LLC',
+    previewText: "Your parts are locked in. Here's what you ordered.",
     lastEdited: '2026-05-08',
-    usageCount: 211,
-    body: `Hi {{first_name}},
+    usageCount: 318,
+    body: `Hey {{first_name}},
 
-Thank you for bringing your vehicle in. Here's a summary of today's service.
+Thanks for your order — we've got it and we're on it.
 
-  Invoice #:    {{invoice_number}}
-  Date:         {{service_date}}
-  Vehicle:      {{year}} {{make}} {{model}} (VIN: {{vin_last4}})
-  Technician:   {{technician_name}}
+  Order #:       {{order_number}}
+  Order Date:    {{order_date}}
+  Payment:       {{payment_method}}
 
 ──────────────────────────────────────
-SERVICES PERFORMED
+ITEMS ORDERED
 ──────────────────────────────────────
 {{line_items}}
 
-  Subtotal:     \${{subtotal}}
-  Tax (8.25%):  \${{tax}}
-  Total Paid:   \${{total}}
-  Payment:      {{payment_method}}
+  Subtotal:      \${{subtotal}}
+  Shipping:      \${{shipping}}
+  Order Total:   \${{total}}
 ──────────────────────────────────────
 
-Your vehicle is good to go. We recommend your next service around {{next_service_date}}.
+Ship To:  {{shipping_name}}
+          {{shipping_address}}
 
-Questions? Reply to this email or call (210) 555-0182.
+Estimated Delivery: {{estimated_delivery}}
 
-Advanced Chassis
-advancedchassis.com`,
+You'll get a separate email with your tracking number once your order ships. Most orders ship within 1–2 business days.
+
+Questions? Reply to this email or reach us at orders@advancedchassisllc.net.
+
+Build fast,
+The Advanced Chassis / Bowers Chassis Team
+advancedchassisllc.net`,
+  },
+  {
+    id: 'EML-002',
+    name: 'Order Shipped',
+    category: 'shipping',
+    subject: 'Your Advanced Chassis Order Has Shipped — Track It Here',
+    previewText: 'Your parts are on the way. Here\'s your tracking info.',
+    lastEdited: '2026-04-20',
+    usageCount: 142,
+    body: `Hey {{first_name}},
+
+Good news — your order has left our shop and is heading your way.
+
+  Order #:        {{order_number}}
+  Carrier:        {{carrier}}
+  Tracking #:     {{tracking_number}}
+  Track online:   {{tracking_url}}
+
+  Shipped To:     {{shipping_name}}
+                  {{shipping_address}}
+
+  Estimated Delivery: {{estimated_delivery}}
+
+──────────────────────────────────────
+ITEMS SHIPPED
+──────────────────────────────────────
+{{line_items}}
+──────────────────────────────────────
+
+Carriers typically update tracking within a few hours of pickup. If your estimated delivery passes without arrival, reply to this email and we'll get it sorted out.
+
+Build fast,
+The Advanced Chassis / Bowers Chassis Team
+advancedchassisllc.net`,
+  },
+  {
+    id: 'EML-003',
+    name: 'New Product Announcement',
+    category: 'announcement',
+    subject: 'New from Bowers Chassis: {{product_name}} — Now Available',
+    previewText: 'Just dropped. Built for the strip and the pull track.',
+    lastEdited: '2026-05-08',
+    usageCount: 74,
+    body: `Hey {{first_name}},
+
+We've been working on this one for a while — and it's finally ready.
+
+Introducing: {{product_name}}
+
+{{product_description}}
+
+  Part #:    {{part_number}}
+  Price:     \${{price}}
+  Ships:     {{lead_time}}
+
+WHY WE BUILT IT
+{{build_notes}}
+
+This part was developed alongside our own race and pull builds — if it doesn't hold up on our own cars, we don't sell it.
+
+Shop it now: advancedchassisllc.net/{{product_url}}
+
+Questions about fitment? Reply to this email or reach us at orders@advancedchassisllc.net. We're builders too — we'll give you a straight answer.
+
+Build fast,
+The Bowers Chassis Team`,
   },
   {
     id: 'EML-004',
-    name: 'Post-Service Follow-Up',
-    category: 'followup',
-    subject: 'How was your recent visit to Advanced Chassis?',
-    previewText: "We'd love to hear how we did. It only takes a minute.",
+    name: 'Builder Spotlight',
+    category: 'community',
+    subject: 'Builder Spotlight: {{builder_name}} and the {{car_description}}',
+    previewText: 'Real builds. Real results. Bowers Chassis in the wild.',
     lastEdited: '2026-04-15',
-    usageCount: 97,
-    body: `Hi {{first_name}},
+    usageCount: 41,
+    body: `Hey {{first_name}},
 
-We hope your {{year}} {{make}} is running great after your visit on {{service_date}}.
+Every month we shine a light on a customer build that stopped us in our tracks.
 
-We'd love to hear about your experience — it only takes 30 seconds.
+This month: {{builder_name}} — {{location}}
+Car: {{car_description}}
 
-  Leave a Google Review → {{google_review_link}}
+{{spotlight_story}}
 
-Your feedback helps our team and helps other customers in San Antonio find reliable service.
+BOWERS CHASSIS PARTS ON THIS BUILD
+{{parts_list}}
 
-If anything wasn't right or you have a concern, please reply directly to this email and we'll make it right.
+{{builder_name}} has been a customer since {{customer_since}} and has run a best of {{best_et}} at {{track_name}}.
 
-Thank you for choosing Advanced Chassis.
+Got a build you want featured? Send photos and a short write-up to builds@advancedchassisllc.net. We love seeing what you're doing with our parts.
 
-— The AC Team`,
+Keep building,
+The Bowers Chassis Team
+advancedchassisllc.net`,
   },
   {
     id: 'EML-005',
-    name: 'New Customer Welcome',
-    category: 'welcome',
-    subject: 'Welcome to Advanced Chassis, {{first_name}}!',
-    previewText: "We're glad you found us. Here's everything you need to know.",
+    name: 'Race Season Promotion',
+    category: 'promotion',
+    subject: '{{discount_pct}}% Off Sitewide — Race Season Sale Starts Now',
+    previewText: 'Stock up before the season gets hot. Limited time only.',
     lastEdited: '2026-03-10',
-    usageCount: 38,
-    body: `Hi {{first_name}},
+    usageCount: 93,
+    body: `Hey {{first_name}},
 
-Welcome to Advanced Chassis! We're glad to have you as a new customer.
+Race season is here. We're making it easy to stock up.
 
-Here's what to expect from us:
-  ✓ Honest estimates before any work begins
-  ✓ Text updates while your vehicle is in the shop
-  ✓ Certified technicians on every job
-  ✓ Warranty on parts and labor
+{{discount_pct}}% OFF EVERYTHING SITEWIDE
+Use code: {{promo_code}}
+Offer ends: {{expiration_date}}
 
-YOUR FIRST VISIT PERK
-As a new customer, your first oil change is on us (up to $49.99 value).
-Just mention this email at check-in.
+TOP SELLERS THIS SEASON
+──────────────────────────────────────
+{{featured_products}}
+──────────────────────────────────────
 
-To schedule your first appointment:
-  Online:  advancedchassis.com/book
-  Phone:   (210) 555-0182
-  Hours:   Mon–Fri 7:30am–6pm · Sat 8am–3pm
+Whether you're chasing a tenth on the quarter mile or building a pull tractor from scratch, we've got what you need and it ships fast.
 
-We look forward to earning your trust,
-Advanced Chassis`,
+Shop now: advancedchassisllc.net
+Use code {{promo_code}} at checkout.
+
+Questions on fitment or availability? Reply here or email orders@advancedchassisllc.net.
+
+Build fast,
+The Advanced Chassis / Bowers Chassis Team
+
+*Discount applies to in-stock items only. Cannot be combined with other offers.`,
   },
   {
     id: 'EML-006',
-    name: 'Summer AC Special Promotion',
-    category: 'promotion',
-    subject: 'Summer Special: AC System Check for $29 — This Month Only',
-    previewText: "Don't get caught in the Texas heat with a broken AC.",
+    name: 'Back in Stock Alert',
+    category: 'announcement',
+    subject: "{{product_name}} Is Back in Stock — Don't Miss It Again",
+    previewText: "It sold out fast last time. We're letting you know first.",
     lastEdited: '2026-05-10',
-    usageCount: 56,
-    body: `Hi {{first_name}},
+    usageCount: 29,
+    body: `Hey {{first_name}},
 
-Texas summers are no joke — and a failed AC system at 100°F is the last thing you need.
+You showed interest in {{product_name}} — good news: it's back.
 
-THIS MONTH ONLY: Full AC System Inspection for just $29
-(Regular price $79)
+  Part #:    {{part_number}}
+  Price:     \${{price}}
+  In Stock:  {{quantity_available}} units
 
-What's included:
-  ✓ Refrigerant level check
-  ✓ Compressor and belt inspection
-  ✓ Cabin air filter check
-  ✓ Vent temperature test
-  ✓ Written inspection report
+Last time this came back in stock, it was gone in {{days_to_sellout}} days. We're not saying rush — but you might want to.
 
-Offer valid through May 31, 2026. Appointments filling fast.
+Add to cart: advancedchassisllc.net/{{product_url}}
 
-Book now: advancedchassis.com/book
-Or call: (210) 555-0182
+As always, if you have fitment questions before ordering, reply to this email and we'll help you make sure it's the right part for your build.
 
-Stay cool out there,
-Advanced Chassis
-
-*Discount applies to inspection only. Repairs quoted separately.`,
+Build fast,
+The Bowers Chassis Team`,
   },
   {
     id: 'EML-007',
-    name: 'Overdue Service Reminder',
-    category: 'reminder',
-    subject: "Your {{make}} is Overdue for Service — Let's Get You Scheduled",
-    previewText: "We haven't seen you in a while. Your vehicle may need attention.",
+    name: 'Monthly Newsletter',
+    category: 'newsletter',
+    subject: 'Bowers Chassis: {{month}} Race Recap, New Parts & What\'s Coming',
+    previewText: 'Results from the track, parts updates, and what we\'re building next.',
     lastEdited: '2026-04-28',
-    usageCount: 63,
-    body: `Hi {{first_name}},
+    usageCount: 187,
+    body: `Hey {{first_name}},
 
-We noticed it's been a while since your {{year}} {{make}} {{model}} was last serviced with us.
+Here's what's been happening at Bowers Chassis and Advanced Chassis LLC this month.
 
-  Last visit:       {{last_visit_date}}
-  Services due:     {{overdue_services}}
+──────────────────────────────────────
+FROM THE TRACK — {{month}} RECAP
+──────────────────────────────────────
+{{race_recap}}
 
-Staying on top of routine maintenance helps avoid bigger — and more expensive — problems later.
+──────────────────────────────────────
+NEW PARTS THIS MONTH
+──────────────────────────────────────
+{{new_products}}
 
-We'd love to get you back in. Use the link below to pick a time that works for you.
+Browse everything new: advancedchassisllc.net/new
 
-Schedule now: advancedchassis.com/book
+──────────────────────────────────────
+BUILDER SPOTLIGHT
+──────────────────────────────────────
+{{spotlight_teaser}}
 
-As a valued customer, we'll apply a 10% loyalty discount to your next service. Just mention this email.
+Read the full feature: advancedchassisllc.net/builds
 
-Talk soon,
-The Advanced Chassis Team`,
+──────────────────────────────────────
+COMING UP
+──────────────────────────────────────
+{{upcoming_events}}
+
+We'll be at {{next_event_name}} on {{next_event_date}} — come find us if you'll be there.
+
+As always, questions on parts or orders: orders@advancedchassisllc.net
+
+Build fast,
+The Bowers Chassis / Advanced Chassis Team
+advancedchassisllc.net`,
   },
 ]
 
@@ -649,48 +685,48 @@ export const socialPosts: SocialPost[] = [
   {
     id: 'SOC-001',
     platform: 'facebook',
-    content: "Summer is coming and your AC should be ready for it. This month only, we're offering a full AC system inspection for just $29 — regularly $79.\n\nDon't wait until you're stuck in 100° heat. Book online or give us a call. Link in bio.",
-    hashtags: ['AdvancedChassis', 'SanAntonioAuto', 'CarAC', 'SummerReady', 'AutoRepair'],
+    content: "Race season is in full swing and we're seeing some fast cars roll out of our builds this spring.\n\nWe just shipped a full front-end chassis kit to a customer in Ohio who ran a 7.80 on his shakedown pass. That's what we're here for.\n\nNew parts in stock at advancedchassisllc.net — link in bio.",
+    hashtags: ['BowersChassis', 'AdvancedChassis', 'DragRacing', 'ChassisKit', 'BuildFast'],
     scheduledFor: null,
     publishedAt: '2026-05-10',
     status: 'published',
-    engagement: { likes: 47, comments: 9, shares: 14 },
+    engagement: { likes: 143, comments: 31, shares: 27 },
   },
   {
     id: 'SOC-002',
     platform: 'instagram',
-    content: "Before & after says it all.\n\nThis F-150 came in with worn brake pads and a grinding noise. New pads, new rotors, road test done. Back on the road same day.\n\nIf your brakes are making noise, don't wait. Tag a friend who needs to hear this.",
-    hashtags: ['BrakeJob', 'AdvancedChassis', 'AutoRepairSA', 'F150', 'SanAntonio', 'MechanicLife'],
+    content: "This is what a finished chassis kit looks like before it ships.\n\nEvery weld, every gusset, every tube — done in-house. We don't farm out the work that matters.\n\nIf you're building a car that has to hold together at 150 mph, you want parts made by people who actually race. Tag a builder in the comments.",
+    hashtags: ['BowersChassis', 'ChassisBuilding', 'DragRacingLife', 'FabWork', 'RaceReady', 'BuiltNotBought'],
     scheduledFor: null,
     publishedAt: '2026-05-08',
     status: 'published',
-    engagement: { likes: 112, comments: 17, shares: 6 },
+    engagement: { likes: 287, comments: 44, shares: 19 },
   },
   {
     id: 'SOC-003',
     platform: 'google',
-    content: 'Advanced Chassis is now offering same-day appointments for oil changes, brake inspections, and tire rotations. Walk-ins welcome Monday through Friday 7:30am–6pm. Call (210) 555-0182 or book online at advancedchassis.com.',
+    content: "Bowers Chassis / Advanced Chassis LLC manufactures and sells drag racing and tractor pulling chassis parts, suspension components, and fabrication hardware. We ship nationwide. Browse our full catalog at advancedchassisllc.net or email orders@advancedchassisllc.net with fitment questions.",
     hashtags: [],
     scheduledFor: null,
     publishedAt: '2026-05-05',
     status: 'published',
-    engagement: { likes: 8, comments: 2, shares: 0 },
+    engagement: { likes: 12, comments: 3, shares: 0 },
   },
   {
     id: 'SOC-004',
     platform: 'facebook',
-    content: "Quick tip from the shop:\n\nIf your check engine light comes on, don't panic — but don't ignore it either. A loose gas cap is the #1 cause of check engine lights. Tighten it and see if it clears in a day or two.\n\nIf it doesn't clear, bring it in. We offer free diagnostic scans for returning customers.",
-    hashtags: ['CarTips', 'CheckEngineLight', 'AdvancedChassis', 'SanAntonioAuto', 'AutoAdvice'],
+    content: "Tractor pull season tip:\n\nIf your chassis is flexing where it shouldn't, the problem is usually in the front axle mounts — not the main frame. A lot of guys chase the wrong end of the car.\n\nWe've got front axle reinforcement kits in stock that add serious rigidity without adding a lot of weight. DM us or head to the site.",
+    hashtags: ['TractorPulling', 'BowersChassis', 'PullTractor', 'ChassisWork', 'AdvancedChassis'],
     scheduledFor: null,
     publishedAt: '2026-05-03',
     status: 'published',
-    engagement: { likes: 89, comments: 23, shares: 41 },
+    engagement: { likes: 198, comments: 52, shares: 67 },
   },
   {
     id: 'SOC-005',
     platform: 'instagram',
-    content: "The shop on a Tuesday morning.\n\nFive bays, five jobs in progress. Our team has been together for years and it shows in the work. We're proud to serve San Antonio one vehicle at a time.\n\nNeed service? Link in bio to book.",
-    hashtags: ['ShopLife', 'MechanicLife', 'AdvancedChassis', 'SanAntonio', 'AutoShop', 'TeamWork'],
+    content: "Customer build spotlight: Mike's '69 Camaro running our full front-end kit and a set of our subframe connectors.\n\nHe's been chasing 8-second passes all spring and the chassis has taken every hit without complaint.\n\nThat's the point. Tag your build in the comments — we love to see where our parts end up.",
+    hashtags: ['BowersChassis', 'Camaro', 'DragCar', 'CustomerBuild', 'ChassisKit', 'BuildSpotlight'],
     scheduledFor: '2026-05-15',
     publishedAt: null,
     status: 'scheduled',
@@ -699,8 +735,8 @@ export const socialPosts: SocialPost[] = [
   {
     id: 'SOC-006',
     platform: 'facebook',
-    content: "Thank you to everyone who left us a review this month!\n\nYour kind words mean the world to our team. We work hard to earn your trust every single visit.\n\nIf you've visited recently and haven't left a review yet — we'd really appreciate it. Link in comments.",
-    hashtags: ['CustomerLove', 'SanAntonioAuto', 'AdvancedChassis', 'GoogleReviews', 'Grateful'],
+    content: "We'll be at the NHRA Midwest Nationals in Topeka later this month.\n\nIf you're going to be there, come find us in the pits. We always bring a few parts to sell at the track and we're happy to talk builds, fitment, or just racing in general.\n\nComment below if you're planning to be there.",
+    hashtags: ['NHRA', 'BowersChassis', 'AdvancedChassis', 'DragRacing', 'NHRAMidwest', 'Topeka'],
     scheduledFor: '2026-05-17',
     publishedAt: null,
     status: 'scheduled',
@@ -709,7 +745,7 @@ export const socialPosts: SocialPost[] = [
   {
     id: 'SOC-007',
     platform: 'google',
-    content: 'Summer Special: AC inspection for $29 this May. Includes refrigerant check, compressor inspection, cabin filter check, and vent temperature test. Book at advancedchassis.com or call (210) 555-0182. Offer ends May 31.',
+    content: "Bowers Chassis drag racing and tractor pulling parts are now available with free shipping on orders over $200. New products added this spring including updated front-end kits, panhard bar brackets, and pull tractor rear axle plates. Shop at advancedchassisllc.net.",
     hashtags: [],
     scheduledFor: '2026-05-18',
     publishedAt: null,
@@ -719,8 +755,8 @@ export const socialPosts: SocialPost[] = [
   {
     id: 'SOC-008',
     platform: 'instagram',
-    content: "Tire rotation every 5,000–7,500 miles.\n\nMost people skip it. Don't be most people.\n\nEven tire wear = longer tire life = less money spent. We'll get it done in 30 minutes while you wait.",
-    hashtags: ['TireRotation', 'CarMaintenance', 'SaveMoney', 'AdvancedChassis', 'AutoTips', 'SanAntonio'],
+    content: "New panhard bar relocation brackets just landed.\n\nDesigned for cars running a four-link rear on a stock frame. Adjustable, gusseted, and TIG welded. These are on a few customer cars right now and the geometry improvement is night and day.\n\nLink in bio. More details in the product listing.",
+    hashtags: ['BowersChassis', 'PanhardBar', 'FourLink', 'SuspensionFab', 'DragRacingParts', 'NewProduct'],
     scheduledFor: null,
     publishedAt: null,
     status: 'draft',
@@ -729,8 +765,8 @@ export const socialPosts: SocialPost[] = [
   {
     id: 'SOC-009',
     platform: 'facebook',
-    content: "Father's Day is June 15th.\n\nKnow a dad who loves his truck but never treats himself? Give the gift of a full service package — oil change, tire rotation, multi-point inspection, and a wash.\n\nGift cards available at the shop or online.",
-    hashtags: ['FathersDay', 'GiftIdeas', 'AdvancedChassis', 'SanAntonio', 'CarCare'],
+    content: "We started Bowers Chassis because we couldn't find parts we trusted for our own cars.\n\nFifteen years later, we're still building everything the same way — in-house, by people who race. No shortcuts, no outsourcing the welds that matter.\n\nThank you to everyone who has trusted us with their builds. We don't take that lightly.",
+    hashtags: ['BowersChassis', 'AdvancedChassis', 'MadeInUSA', 'RacingCommunity', 'BuildFast', 'DragRacing'],
     scheduledFor: null,
     publishedAt: null,
     status: 'draft',

@@ -151,7 +151,7 @@ export interface TaxFilingDeadline {
 
 // ── Marketing ──────────────────────────────────────────────────────────────
 
-export type EmailCategory = 'appointment' | 'invoice' | 'reminder' | 'promotion' | 'welcome' | 'followup'
+export type EmailCategory = 'order' | 'shipping' | 'promotion' | 'newsletter' | 'community' | 'announcement'
 
 export interface EmailTemplate {
   id: string
